@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz do Mario</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+
+    <script>
+        function certo(elemento) {
+
+    elemento.style.backgroundColor = "green";
+    elemento.style.color = "white";
+
+    let pontos = Number(localStorage.getItem("pontos"));
+    pontos++;
+
+    localStorage.setItem("pontos", pontos);
+
+    setTimeout(() => {
+        window.location.href = "quiz5.html";
+    }, 800);
+}
+        function errado(elemento){
+            elemento.style.backgroundColor = "red";
+            elemento.innerHTML = "Incorreto"
+
+     setTimeout(() => {
+        window.location.href = "quiz5.html";
+    }, 800);
+
+}
+    </script>
+
+</head>
+<body>
+    <header>
+        <h1 class="colorido">
+        <span>Q</span><span>u</span><span>i</span><span>z</span>
+        </h1>
+        <a href="index.html"><h1 style="color: red; margin-left: 1200px;">Voltar</h1></a>
+    </header>
+
+    <div class="containerQuiz">
+
+    <div class="pergunta">
+        <h2>Qual é o melhor amigo do Sonic?</h2>
+    </div>
+
+    <div class="resposta" onclick="errado(this)">Knucles</div>
+    <div class="resposta" onclick="errado(this)">Mario</div>
+    <div class="resposta" onclick="errado(this)">Crash</div>
+    <div class="resposta" onclick="certo(this)">Tails</div>
+
+    </div>
+
+    </div>
+
+</body>
+</html>

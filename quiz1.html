@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz do Mario</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+
+    <script>
+        function certo(elemento) {
+
+    elemento.style.backgroundColor = "green";
+    elemento.style.color = "white";
+
+    let pontos = Number(localStorage.getItem("pontos"));
+    pontos++;
+
+    localStorage.setItem("pontos", pontos);
+
+    setTimeout(() => {
+        window.location.href = "quiz2.html";
+    }, 800);
+}
+        function errado(elemento){
+            elemento.style.backgroundColor = "red";
+            elemento.innerHTML = "Incorreto"
+
+     setTimeout(() => {
+        window.location.href = "quiz2.html";
+    }, 800);
+
+}
+
+    let tempoSegundos = 0;
+    function formatarTempo(tempo) {
+    let horas = Math.floor(tempo / 3600);
+    let minutos = Math.floor((tempo % 3600) / 60);
+    let segundos = tempo % 60;
+
+    return `${String(horas).padStart(2, '0')}:${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`;
+}
+
+    intervalo = setInterval(() => {
+        tempoSegundos++;
+
+        document.getElementById("tempo").innerText = 
+        formatarTempo(tempoSegundos);
+        if (tempoSegundos >= 10) {
+            clearInterval(intervalo);
+            alert("Tempo esgotado!");
+            sessionStorage.clear();
+            window.location.href = "resultado.html"
+        }  
+    }, 1000);
+    </script>
+
+</head>
+<body>
+    <header>
+        <h1 class="colorido">
+        <span>Q</span><span>u</span><span>i</span><span>z</span>
+        </h1>
+        <a href="index.html"><h1 style="color: red; margin-left: 1200px;">Voltar</h1></a>
+    </header>
+
+    <div class="cronometro">
+        <h3>Tempo: <span id="tempo">00:00:00</span></h3>
+    </div>
+
+    <div class="containerQuiz">
+    <div class="pergunta">
+        <h2>Qual é o nome da princesa que o Mario normalmente precisa salvar?</h2>
+    </div>
+
+    <div class="resposta" onclick="errado(this)">Daisy</div>
+    <div class="resposta" onclick="errado(this)">Pauline</div>
+    <div class="resposta" onclick="certo(this)">Rosaline</div>
+    <div class="resposta" onclick="errado(this)">Peach</div>
+
+    </div>
+
+    </div>
+
+</body>
+</html>

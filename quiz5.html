@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz do Mario</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+
+    <script>
+        function certo(elemento) {
+
+    elemento.style.backgroundColor = "green";
+    elemento.style.color = "white";
+
+    let pontos = Number(localStorage.getItem("pontos"));
+    pontos++;
+
+    localStorage.setItem("pontos", pontos);
+
+    setTimeout(() => {
+        window.location.href = "quiz6.html";
+    }, 800);
+}
+        function errado(elemento){
+            elemento.style.backgroundColor = "red";
+            elemento.innerHTML = "Incorreto"
+
+     setTimeout(() => {
+        window.location.href = "quiz6.html";
+    }, 800);
+
+}
+    </script>
+
+</head>
+<body>
+    <header>
+        <h1 class="colorido">
+        <span>Q</span><span>u</span><span>i</span><span>z</span>
+        </h1>
+        <a href="index.html"><h1 style="color: red; margin-left: 1200px;">Voltar</h1></a>
+    </header>
+
+    <div class="containerQuiz">
+
+    <div class="pergunta">
+        <h2>Qual é o nome do cientista vilão que é o principal inimigo de Sonic?</h2>
+    </div>
+
+    <div class="resposta" onclick="errado(this)">Dr. Wily</div>
+    <div class="resposta" onclick="certo(this)">Dr. Eggman</div>
+    <div class="resposta" onclick="errado(this)">Dr. Neo Cortex </div>
+    <div class="resposta" onclick="errado(this)">Dr. Dexter</div>
+
+    </div>
+
+    </div>
+
+</body>
+</html>

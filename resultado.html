@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Resultado</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1 class="colorido">
+        <span>Q</span><span>u</span><span>i</span><span>z</span>
+        </h1>
+        <a href="index.html"><h1 style="color: red; margin-left: 1200px;">Voltar</h1></a>
+    </header>
+
+<div class="containerQuiz">
+
+<h2 id="resultado"></h2>
+
+<a href="index.html">
+<div class="resposta">Jogar novamente</div>
+</a>
+
+</div>
+
+<script>
+
+let pontos = localStorage.getItem("pontos");
+
+if(pontos === null){
+    pontos = 0;
+}
+
+document.getElementById("resultado").innerHTML =
+"<h1>Você acertou " + pontos + " de 3 perguntas!</h1>";
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,247 @@
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* FONTES */
+body{
+    font-family: "Poppins", sans-serif;
+    background: url(bg.svg);
+    background-size: cover;
+    background-position: center;
+}
+
+/* LINKS */
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* HEADER */
+header{
+    background: rgba(0,0,0,0.9);
+    height:90px;
+    display:flex;
+    align-items:center;
+    padding:0 60px;
+    border-bottom:3px solid #f4c430;
+    box-shadow:0 6px 15px rgba(0,0,0,0.6);
+}
+
+/* LOGO */
+h1{
+    font-size:42px;
+    letter-spacing:2px;
+    font-weight:600;
+    color:white;
+}
+
+h3{
+    color:white;
+    font-size:23px;
+}
+
+/* TÍTULO DA PÁGINA */
+.title{
+    text-align:center;
+    margin-top:40px;
+    margin-bottom:20px;
+    color:#f4c430;
+}
+
+/* CONTAINER PRINCIPAL */
+.container{
+    margin:50px auto;
+    width:1000px;
+    min-height:300px;
+
+    background: rgba(0,0,0,0.85);
+
+    border-radius:15px;
+    border:3px solid #f4c430;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.7);
+
+    padding:40px;
+}
+
+/* GRID QUIZ */
+.linha1,
+.linha2{
+    display:grid;
+    grid-template-columns: repeat(3,1fr);
+    gap:30px;
+    margin-bottom:30px;
+}
+
+/* CARD QUIZ */
+.escolhaquiz{
+
+    position:relative;
+
+    width:100%;
+    height:230px;
+
+    border-radius:10px;
+
+    border:3px solid white;
+
+    overflow:hidden;
+
+    transition: all 0.25s ease;
+}
+
+.escolhaquiz:hover{
+
+    transform:translateY(-6px) scale(1.03);
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.8);
+
+    border-color:#f4c430;
+
+    cursor:pointer;
+}
+
+/* NOME DO QUIZ */
+.nomeQuiz{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+
+    height:70px;
+
+    background: rgba(0,0,0,0.85);
+
+    border-top:2px solid #f4c430;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.nomeQuiz h1{
+
+    font-size:22px;
+
+    font-weight:500;
+
+    color:#f4c430;
+}
+
+/* IMAGENS QUIZ */
+
+#quiz1{
+    background:url(mario.jpg);
+    background-size:cover;
+    background-position:center;
+}
+
+#quiz2{
+    background:url(sonic.jpg);
+    background-size:cover;
+    background-position:center;
+}
+
+#quiz3{
+    background:url(megaman.webp);
+    background-size:cover;
+    background-position:center;
+}
+
+/* ======================= PAGINA QUIZ ======================= */
+
+.cronometro{
+     margin:40px auto;
+    width:700px;
+    background: rgba(0,0,0,0.9);
+    border-radius:15px;
+    border:3px solid #f4c430;
+    padding:35px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.8);
+}
+.containerQuiz{
+
+    margin:60px auto;
+
+    width:700px;
+
+    background: rgba(0,0,0,0.9);
+
+    border-radius:15px;
+
+    border:3px solid #f4c430;
+
+    padding:35px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.8);
+}
+
+/* PERGUNTA */
+
+.pergunta{
+
+    background:white;
+
+    color:black;
+
+    height:200px;
+
+    border-radius:8px;
+
+    border:2px solid #f4c430;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:20px;
+
+    font-size:20px;
+
+    font-weight:500;
+}
+
+/* RESPOSTAS */
+
+.resposta{
+
+    margin-top:18px;
+
+    background:white;
+
+    color:black;
+
+    height:75px;
+
+    border-radius:8px;
+
+    border:2px solid #f4c430;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:18px;
+
+    font-weight:500;
+
+    transition: all 0.2s ease;
+}
+
+.resposta:hover{
+
+    background:#f4c430;
+
+    color:black;
+
+    transform:scale(1.02);
+
+    cursor:pointer;
+}
