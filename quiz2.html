@@ -43,6 +43,15 @@
     return `${String(horas).padStart(2, '0')}:${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`;
 }
 
+   let tempoSegundos = 0;
+    function formatarTempo(tempo) {
+    let horas = Math.floor(tempo / 3600);
+    let minutos = Math.floor((tempo % 3600) / 60);
+    let segundos = tempo % 60;
+
+    return `${String(horas).padStart(2, '0')}:${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`;
+}
+
     intervalo = setInterval(() => {
         tempoSegundos++;
 
@@ -52,7 +61,7 @@
             clearInterval(intervalo);
             alert("Tempo esgotado!");
             sessionStorage.clear();
-            window.Location.href = "resultado.html"
+            window.location.href = "resultado.html"
         }  
     }, 1000);
     </script>
@@ -65,6 +74,10 @@
         </h1>
         <a href="index.html"><h1 style="color: red; margin-left: 1200px;">Voltar</h1></a>
     </header>
+
+    <div class="cronometro">
+        <h3>Tempo: <span id="tempo">00:00:00</span></h3>
+    </div>
 
     <div class="containerQuiz">
 
